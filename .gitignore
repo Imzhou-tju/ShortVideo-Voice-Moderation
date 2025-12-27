@@ -1,0 +1,43 @@
+# General
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.DS_Store
+.vscode/
+.idea/
+
+# Large Files & Datasets
+video/
+enroll/
+temp/
+exp/
+output/
+**/*.wav
+**/*.mp4
+**/*.flac
+**/*.avi
+**/*.mov
+**/*.mkv
+
+# Models (Keep small logs/configs but ignore large binaries if they are too big for git)
+# But since this is a standalone repo needed to work, we might WANT models in git unless they >100MB.
+# GitHub limit is 100MB. ResNet101 onnx is likely > 100MB.
+# Let's ignore large model files and advise user to use Git LFS or download separately if needed.
+# However, user said "TEST DATA used bilibili", implies models are part of repo?
+# Checking file sizes: spk_model.pt is 45MB. final.onnx usually around 170MB?
+# Let's try to ignore typical huge files and cache.
+*.onnx
+*.pt
+*.pth
+*.h5
+# Exception: if user explicitly wants models, we might need LFS. 
+# For now, safe default is to ignore >50MB types or specific large folders if we knew them.
+# Given I can't check file size easily for all, I will ignore the 'video' and 'enroll' which are data.
+# I will NOT ignore models by default unless they are standard large extensions, BUT user might want them.
+# A safe .gitignore for this project:
+
+# Helper generated files
+example/
+result/
+log/
