@@ -8,8 +8,10 @@ __pycache__/
 .idea/
 
 # Large Files & Datasets
-video/
-enroll/
+video/*
+!video/.gitkeep
+enroll/*
+!enroll/.gitkeep
 temp/
 exp/
 output/
