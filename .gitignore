@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# directories
+temp/
+exp/
+output/
+video/
+enroll/
+
+# OS files
+.DS_Store
+Thumbs.db
