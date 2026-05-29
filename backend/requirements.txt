@@ -15,3 +15,7 @@ librosa
 matplotlib
 PyQt5
 tqdm
+
+fastapi
+uvicorn
+python-multipart

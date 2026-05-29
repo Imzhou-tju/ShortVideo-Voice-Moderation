@@ -28,9 +28,14 @@
 ## 安装说明
 
 1. 克隆本项目仓库。
-2. 安装必要的依赖库：
+2. 安装后端依赖库：
    ```bash
-   pip install -r requirements.txt
+   pip install -r backend/requirements.txt
+   ```
+3. 安装前端依赖 (需 Node.js 环境)：
+   ```bash
+   cd frontend
+   npm install
    ```
 
 ## 数据准备
@@ -42,52 +47,59 @@
 
 ## 使用说明
 
-### 图形用户界面 (推荐)
+本项目已重构为标准的前后端分离架构（FastAPI + Vue）。
 
-启动主应用程序：
+### 1. 启动后端 API 服务
+
 ```bash
+cd backend/app
+uvicorn main:app --reload
+```
+后端启动后，浏览器打开 `http://localhost:8000/docs` 可查看并测试自动生成的 API 文档。
+
+### 2. 启动前端 Web 界面
+
+```bash
+cd frontend
+npm run dev
+```
+打开终端提示的本地链接（如 `http://localhost:5173`）即可使用现代化的 Web 审核界面。
+
+### 3. 命令行接口 (CLI)
+
+如果不需要图形界面，可直接在项目根目录执行命令行审核流程：
+```bash
+python backend/scripts/run_cli.py
+```
+
+### 4. 历史桌面版 GUI (已归档)
+
+如果您仍希望运行旧版的 PyQt 桌面应用，我们已将其归档在 `legacy_desktop` 目录中：
+```bash
+cd legacy_desktop
 python run_audit_gui.py
 ```
-该界面提供以下功能：
-- **仪表盘**：实时视频预览和频谱图可视化。
-- **数据管理**：导入注册音频（黑名单）和待审核视频。
-- **审核控制**：分步或一键执行完整的审核流水线。
-
-### 命令行接口
-
-会不使用图形界面执行整个流程：
-```bash
-python run_audit_cli.py
-```
-
-### 旧版界面
-
-旧版 GUI(很丑但是)：
-```bash
-python run_legacy_gui.py
-```
+*(注意：旧版代码不再作为主要维护方向)*
 
 ## 项目结构
 
 ```text
-e:/VBx
-├── run_audit_cli.py       # 命令行入口脚本
-├── run_audit_gui.py       # 现代化 GUI 入口脚本
-├── run_legacy_gui.py      # 旧版 GUI 入口脚本
-├── src/
-│   ├── core/              # 核心逻辑 (VBx, VAD, 说话人管理)
-│   ├── gui/               # 界面实现
-│   ├── models/            # 模型权重 (ResNet, PLDA)
-│   └── utils/             # 辅助工具
+ShortVideo-Voice-Moderation/
+├── backend/               # Python FastAPI 后端服务
+│   ├── app/               # 核心逻辑 (API, VAD, VBx, Models)
+│   ├── scripts/           # 命令行工具
+│   └── requirements.txt   # 后端依赖
+├── frontend/              # Vue + Vite 现代 Web 前端
+├── legacy_desktop/        # 归档的旧版 PyQt 桌面应用代码
 ├── video/                 # 待审核视频目录
-├── enroll/                # 注册音频目录
+├── enroll/                # 注册音频（黑名单）目录
 └── temp/                  # 临时文件目录
 ```
 
 ## 致谢
 
 本项目集成了 **VBx** 对话人分割方案。我们遵循开源精神，感谢 Brno University of Technology 的原创工作。
-- 原仓库地址：[BUTSpeechFIT/VBx](https://github.com/BUTSpeechFIT/VBx)
+- VBx仓库地址：[BUTSpeechFIT/VBx](https://github.com/BUTSpeechFIT/VBx)
 
 ## 许可证
 

@@ -7,12 +7,13 @@ import sys
 # Suppress ONNX Runtime Warnings
 os.environ['ONNXRUNTIME_LOG_LEVEL'] = '3'
 
-# Add current directory to path so we can import src
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+# Add backend directory to path so we can import app modules
+BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(BACKEND_DIR)
 
-from src.utils.video_processor import extract_audio_from_videos
-from src.core import vad
-from src.core import speaker_manager
+from app.utils.video_processor import extract_audio_from_videos
+from app.core import vad
+from app.core import speaker_manager
 
 def cleanup_directory(directory):
     if os.path.exists(directory):
@@ -23,19 +24,21 @@ def cleanup_file(filepath):
         os.remove(filepath)
 
 def main():
-    CDIR = os.path.dirname(os.path.abspath(__file__))
+    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+    BACKEND_DIR = os.path.dirname(SCRIPT_DIR)
+    PROJECT_ROOT = os.path.dirname(BACKEND_DIR)
     
     # Define directories
-    video_dir = os.path.join(CDIR, "video")
-    temp_dir = os.path.join(CDIR, "temp")
+    video_dir = os.path.join(PROJECT_ROOT, "video")
+    temp_dir = os.path.join(PROJECT_ROOT, "temp")
     audio_test_dir = os.path.join(temp_dir, "audios", "test")
     vad_out_dir = os.path.join(temp_dir, "vad")
-    exp_dir = os.path.join(CDIR, "exp")
+    exp_dir = os.path.join(PROJECT_ROOT, "exp")
     
     os.makedirs(audio_test_dir, exist_ok=True)
     os.makedirs(vad_out_dir, exist_ok=True)
-    enroll_dir = os.path.join(CDIR, "enroll")
-    output_dir = os.path.join(CDIR, 'output') # needed?
+    enroll_dir = os.path.join(PROJECT_ROOT, "enroll")
+    output_dir = os.path.join(PROJECT_ROOT, 'output') # needed?
     
     try:
         # 1. Video to Audio Conversion
@@ -59,13 +62,13 @@ def main():
         os.makedirs(exp_dir, exist_ok=True)
         
         # Initialize Models
-        model_file = os.path.join(CDIR, "src", "models", "vbx_resnet", "ResNet101_16kHz", "nnet", "final.onnx")
-        plda_file = os.path.join(CDIR, "src", "models", "vbx_resnet", "ResNet101_16kHz", "plda")
-        xvec_transform = os.path.join(CDIR, "src", "models", "vbx_resnet", "ResNet101_16kHz", "transform.h5")
+        model_file = os.path.join(BACKEND_DIR, "app", "models", "vbx_resnet", "ResNet101_16kHz", "nnet", "final.onnx")
+        plda_file = os.path.join(BACKEND_DIR, "app", "models", "vbx_resnet", "ResNet101_16kHz", "plda")
+        xvec_transform = os.path.join(BACKEND_DIR, "app", "models", "vbx_resnet", "ResNet101_16kHz", "transform.h5")
         
         if os.path.exists(model_file):
-             from src.core.xvector_extractor import XVectorExtractor
-             from src.core.vbhmm_diarization import VBxDiarizer
+             from app.core.xvector_extractor import XVectorExtractor
+             from app.core.vbhmm_diarization import VBxDiarizer
              
              extractor = XVectorExtractor(weights=model_file, backend="onnx")
              diarizer = VBxDiarizer(plda_file=plda_file, xvec_transform=xvec_transform, init_method="AHC+VB")
@@ -106,7 +109,7 @@ def main():
         print("Step 5: Filtering Speakers...")
         delete_ids = speaker_manager.delete_speaker_in_enroll(
             threshold=0.6, 
-            data_path=CDIR + "/",
+            data_path=PROJECT_ROOT + "/",
             origin_data=origin_data,
             enroll_data=enroll_data
         )
@@ -123,15 +126,15 @@ def main():
         # cleanup_directory(output_dir) 
         
         # Root Files that might be created by other tools or legacy?
-        cleanup_file(os.path.join(CDIR, "list.txt"))
+        cleanup_file(os.path.join(PROJECT_ROOT, "list.txt"))
         
         if os.path.exists(temp_dir):
             shutil.rmtree(temp_dir)
             
         # Clean up any root .npy files
-        for f in os.listdir(CDIR):
+        for f in os.listdir(PROJECT_ROOT):
             if f.endswith(".npy"):
-                cleanup_file(os.path.join(CDIR, f))
+                cleanup_file(os.path.join(PROJECT_ROOT, f))
 
 if __name__ == "__main__":
     main()
