@@ -11,7 +11,7 @@
 - **视频处理**：自动从 MP4 视频文件中提取音频轨道。
 - **语音活动检测 (VAD)**：基于VAD 算法，有效过滤静音和非语音片段。
 - **说话人分割 (Diarization)**：集成 VBx 算法，实现鲁棒的说话人分割与聚类。
-- **声纹匹配**：计算声纹特征（x-vectors）与注册库声纹的余弦相似度。
+- **声纹匹配**：计算声纹特征与注册库声纹的余弦相似度。
 - **用户界面**：
     - **现代化 GUI**：基于 PyQt5 开发的图形界面，支持视频播放、数据管理和可视化审核。
     - **命令行工具 (CLI)**：提供命令行接口。
@@ -60,13 +60,6 @@ python run_audit_gui.py
 python run_audit_cli.py
 ```
 
-### 旧版界面
-
-旧版 GUI(很丑但是)：
-```bash
-python run_legacy_gui.py
-```
-
 ## 项目结构
 
 ```text
@@ -84,11 +77,3 @@ e:/VBx
 └── temp/                  # 临时文件目录
 ```
 
-## 致谢
-
-本项目集成了 **VBx** 对话人分割方案。我们遵循开源精神，感谢 Brno University of Technology 的原创工作。
-- 原仓库地址：[BUTSpeechFIT/VBx](https://github.com/BUTSpeechFIT/VBx)
-
-## 许可证
-
-本项目仅供教育和研究使用。
